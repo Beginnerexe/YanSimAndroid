@@ -21,6 +21,7 @@ Todo
 
 > The Yandere Simulator Decomp and Android port has been stopped in the making, as I do not have the time and energy to fix and optimize the game. There will be no further commits.
 
+> **Fork Notice:** Development on this fork is being done with the help of AI. The maintainer (me) is not a developer, does not have experience working with Unity, and is currently only on a phone—the goal is simply to get Yandere Simulator running decently on Android. Please don't expect much from this fork!
 
 # Credits
 * [tanos](https://github.com/tanosshi) - Android port, fixes and decomp 🚧

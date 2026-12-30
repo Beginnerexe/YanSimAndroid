@@ -1,19 +1,31 @@
 using UnityEngine;
 
-public class ForceOptimize : MonoBehaviour
+public class Optimize : MonoBehaviour
 {
-    void Start()
-    { 
-        // Set lower resolution, high end screens will run the game on 4k without this
-        Screen.SetResolution(1280, 720, true);
+    [SerializeField] private int targetWidth = 1280;
+    [SerializeField] private int targetHeight = 720;
+    [SerializeField] private int targetFps = 30;
+    [SerializeField] private float lodBias = 0.5f;
+    [SerializeField] private bool disableShadows = true;
 
-        // Set target frame rate to 60 to save battery and reduce heat
-        Application.targetFrameRate = 60;
+    void Start()
+    {
+        // Cap resolution to avoid rendering at native 1080p/4K on phones
+        Screen.SetResolution(targetWidth, targetHeight, true);
+
+        // Cap frame rate to reduce heat and stuttering on budget GPUs (e.g. Mali-G52 MC2)
+        Application.targetFrameRate = targetFps;
         QualitySettings.vSyncCount = 0;
 
-        // Force disable filters, will toggle if not mentioned
+        // Disable expensive filters and anti-aliasing for mobile performance
         QualitySettings.anisotropicFiltering = AnisotropicFiltering.Disable;
         QualitySettings.antiAliasing = 0;
-        QualitySettings.lodBias = 0.5f; // might make the game look good?
+        QualitySettings.lodBias = lodBias;
+
+        if (disableShadows)
+        {
+            QualitySettings.shadows = ShadowQuality.Disable;
+            QualitySettings.shadowDistance = 0f;
+        }
     }
 }
