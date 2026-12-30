@@ -1707,6 +1707,17 @@ public class YandereScript : MonoBehaviour
 			MyController.Move(Physics.gravity * Time.deltaTime);
 			v = Input.GetAxis("Vertical");
 			h = Input.GetAxis("Horizontal");
+			if (MobileTouchOverlay.Instance != null)
+			{
+				if (Mathf.Abs(MobileTouchOverlay.MoveInput.y) > 0.01f)
+				{
+					v = MobileTouchOverlay.MoveInput.y;
+				}
+				if (Mathf.Abs(MobileTouchOverlay.MoveInput.x) > 0.01f)
+				{
+					h = MobileTouchOverlay.MoveInput.x;
+				}
+			}
 			FlapSpeed = Mathf.Abs(v) + Mathf.Abs(h);
 			if (Selfie)
 			{

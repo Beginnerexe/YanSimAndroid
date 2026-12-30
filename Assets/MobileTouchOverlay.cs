@@ -50,6 +50,18 @@ public class MobileTouchOverlay : MonoBehaviour
         forceShowInEditor;
 #endif
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void AutoCreateOnMobile()
+    {
+#if UNITY_ANDROID || UNITY_IOS
+        if (Instance == null)
+        {
+            GameObject go = new GameObject("MobileTouchOverlay");
+            go.AddComponent<MobileTouchOverlay>();
+        }
+#endif
+    }
+
     void Awake()
     {
         if (Instance != null && Instance != this)

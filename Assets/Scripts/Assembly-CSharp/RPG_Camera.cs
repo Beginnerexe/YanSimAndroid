@@ -177,6 +177,18 @@ public class RPG_Camera : MonoBehaviour
 		{
 			mouseY += Input.GetAxis("Mouse Y") * mouseSpeed * (Time.deltaTime / Mathf.Clamp(Time.timeScale, 1E-10f, 1E+10f)) * (float)OptionGlobals.Sensitivity * 10f;
 		}
+		if (MobileTouchOverlay.Instance != null && MobileTouchOverlay.LookDelta.sqrMagnitude > 0.0001f)
+		{
+			mouseX += MobileTouchOverlay.LookDelta.x * (float)OptionGlobals.Sensitivity;
+			if (!OptionGlobals.InvertAxis)
+			{
+				mouseY -= MobileTouchOverlay.LookDelta.y * (float)OptionGlobals.Sensitivity;
+			}
+			else
+			{
+				mouseY += MobileTouchOverlay.LookDelta.y * (float)OptionGlobals.Sensitivity;
+			}
+		}
 		mouseY = ClampAngle(mouseY, -89.5f, 89.5f);
 		mouseXSmooth = Mathf.SmoothDamp(mouseXSmooth, mouseX, ref mouseXVel, mouseSmoothingFactor);
 		mouseYSmooth = Mathf.SmoothDamp(mouseYSmooth, mouseY, ref mouseYVel, mouseSmoothingFactor);
