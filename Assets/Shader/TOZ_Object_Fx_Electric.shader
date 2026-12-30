@@ -17,8 +17,8 @@ Shader "TOZ/Object/Fx/Electric" {
 		Tags { "RenderType"="Opaque" }
 		LOD 200
 		CGPROGRAM
-#pragma surface surf Standard
-#pragma target 3.0
+#pragma surface surf Lambert noforwardadd
+#pragma target 2.0
 
 		fixed4 _Color;
 		struct Input
@@ -26,7 +26,7 @@ Shader "TOZ/Object/Fx/Electric" {
 			float2 uv_MainTex;
 		};
 		
-		void surf(Input IN, inout SurfaceOutputStandard o)
+		void surf(Input IN, inout SurfaceOutput o)
 		{
 			o.Albedo = _Color.rgb;
 			o.Alpha = _Color.a;

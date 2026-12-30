@@ -24,15 +24,15 @@ Shader "aScattering 2.0" {
 		Tags { "RenderType" = "Opaque" }
 		LOD 200
 		CGPROGRAM
-#pragma surface surf Standard
-#pragma target 3.0
+#pragma surface surf Lambert noforwardadd
+#pragma target 2.0
 
 		struct Input
 		{
 			float2 uv_MainTex;
 		};
 
-		void surf(Input IN, inout SurfaceOutputStandard o)
+		void surf(Input IN, inout SurfaceOutput o)
 		{
 			o.Albedo = 1;
 		}
