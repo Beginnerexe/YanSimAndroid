@@ -1742,7 +1742,7 @@ public class YandereScript : MonoBehaviour
 				}
 				if (v != 0f || h != 0f)
 				{
-					if (Input.GetButton("LB") && Vector3.Distance(base.transform.position, Senpai.position) > 1f)
+					if ((Input.GetButton("LB") || (MobileTouchOverlay.Instance != null && MobileTouchOverlay.RunHeld)) && Vector3.Distance(base.transform.position, Senpai.position) > 1f)
 					{
 						if (Stance.Current == StanceType.Crouching)
 						{

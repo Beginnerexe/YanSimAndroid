@@ -188,7 +188,7 @@ public class PauseScreenScript : MonoBehaviour
 					Time.timeScale = 1f;
 				}
 			}
-			if (!Input.GetButtonDown("Start"))
+			if (!Input.GetButtonDown("Start") && (MobileTouchOverlay.Instance == null || !MobileTouchOverlay.PauseDown))
 			{
 				return;
 			}
@@ -513,7 +513,7 @@ public class PauseScreenScript : MonoBehaviour
 						}
 					}
 				}
-				if (!PressedB && (Input.GetButtonDown("Start") || Input.GetButtonDown("B")))
+				if (!PressedB && (Input.GetButtonDown("Start") || Input.GetButtonDown("B") || (MobileTouchOverlay.Instance != null && MobileTouchOverlay.PauseDown)))
 				{
 					ExitPhone();
 				}
