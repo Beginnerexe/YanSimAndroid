@@ -87,6 +87,7 @@ public class DiscordRpc
 		Ignore = 2
 	}
 
+#if !UNITY_ANDROID && !UNITY_IOS
 	[DllImport("discord-rpc", CallingConvention = CallingConvention.Cdecl, EntryPoint = "Discord_Initialize")]
 	public static extern void Initialize(string applicationId, ref EventHandlers handlers, bool autoRegister, string optionalSteamId);
 
@@ -104,4 +105,12 @@ public class DiscordRpc
 
 	[DllImport("discord-rpc", CallingConvention = CallingConvention.Cdecl, EntryPoint = "Discord_Respond")]
 	public static extern void Respond(string userId, Reply reply);
+#else
+	public static void Initialize(string applicationId, ref EventHandlers handlers, bool autoRegister, string optionalSteamId) { }
+	public static void Shutdown() { }
+	public static void RunCallbacks() { }
+	public static void UpdatePresence(ref RichPresence presence) { }
+	public static void ClearPresence() { }
+	public static void Respond(string userId, Reply reply) { }
+#endif
 }
